@@ -76,4 +76,23 @@ document.addEventListener('DOMContentLoaded', function() {
             square.classList.remove('hover');
         });
     });
+    
+    // Add click event listener to the New Game button
+    const newGameButton = document.querySelector('.btn');
+    newGameButton.addEventListener('click', function() {
+        // Reset game state
+        gameState = ['', '', '', '', '', '', '', '', ''];
+        currentPlayer = 'X';
+        gameWon = false;
+        
+        // Clear all squares
+        squares.forEach(function(square) {
+            square.textContent = '';
+            square.classList.remove('X', 'O');
+        });
+        
+        // Reset status message
+        status.textContent = 'Move your mouse over a square and click to play an X or an O.';
+        status.classList.remove('you-won');
+    });
 });
