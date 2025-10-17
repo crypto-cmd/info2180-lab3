@@ -27,5 +27,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
             }
         });
+        
+        // Add mouseover event listener to add hover effect
+        square.addEventListener('mouseenter', function() {
+            // Only add hover class if square is empty
+            if (gameState[index] === '') {
+                square.classList.add('hover');
+            }
+        });
+        
+        // Add mouseout event listener to remove hover effect
+        square.addEventListener('mouseleave', function() {
+            square.classList.remove('hover');
+        });
     });
 });
