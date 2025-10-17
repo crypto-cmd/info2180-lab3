@@ -65,8 +65,8 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Add mouseover event listener to add hover effect
         square.addEventListener('mouseenter', function() {
-            // Only add hover class if square is empty
-            if (gameState[index] === '') {
+            // Only add hover class if square is empty and game hasn't been won
+            if (gameState[index] === '' && !gameWon) {
                 square.classList.add('hover');
             }
         });
