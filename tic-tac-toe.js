@@ -4,8 +4,28 @@ document.addEventListener('DOMContentLoaded', function() {
     const board = document.getElementById('board');
     const squares = board.querySelectorAll('div');
     
+    // Initialize game state
+    let currentPlayer = 'X'; // Track whose turn it is
+    let gameState = ['', '', '', '', '', '', '', '', '']; // Track the state of each square
+    
     // Add the 'square' class to each div in the board
-    squares.forEach(function(square) {
+    squares.forEach(function(square, index) {
         square.classList.add('square');
+        
+        // Add click event listener to each square
+        square.addEventListener('click', function() {
+            // Only allow click if square is empty
+            if (gameState[index] === '') {
+                // Update the square with current player's symbol
+                square.textContent = currentPlayer;
+                square.classList.add(currentPlayer);
+                
+                // Update game state
+                gameState[index] = currentPlayer;
+                
+                // Switch to the other player
+                currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            }
+        });
     });
 });
